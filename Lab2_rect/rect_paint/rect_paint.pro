@@ -25,6 +25,9 @@ HEADERS += \
 TRANSLATIONS += \
     rect_paint_ru_RU.ts
 
+DESTDIR += \
+    ../exe/
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
