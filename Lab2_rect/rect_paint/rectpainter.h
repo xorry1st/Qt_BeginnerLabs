@@ -14,6 +14,8 @@ class RectPainter : public QWidget
     QRect m_rectBuf;
     QVector<QRect> m_vrect;
     QPainter painter;
+    QPixmap* pixmap;
+    bool isSelected;
 public:
     RectPainter(QWidget *parent = nullptr);
     ~RectPainter();
