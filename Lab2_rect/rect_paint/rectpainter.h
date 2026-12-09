@@ -11,10 +11,10 @@
 class RectPainter : public QWidget
 {
     Q_OBJECT
-    QRect m_rectBuf;
     QVector<QRect> m_vrect;
-    QPainter painter;
-    QPixmap* pixmap;
+    QPainter painter;    
+    QPoint m_prevpos;
+    int m_rectInd;
     bool isSelected;
 public:
     RectPainter(QWidget *parent = nullptr);

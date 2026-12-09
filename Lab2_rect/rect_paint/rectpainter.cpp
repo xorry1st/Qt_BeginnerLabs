@@ -17,18 +17,18 @@ void RectPainter::mousePressEvent(QMouseEvent *event)
 {
     qDebug()<<"mousePressEvent";
     if (event->button() == Qt::RightButton){
-        m_rectBuf.setTopLeft(event->pos());
-        m_vrect.push_back(m_rectBuf);
+        m_vrect.push_back(QRect(event->pos(), event->pos()));
     }
     else if(event->button() == Qt::LeftButton){
-
+        m_prevpos = event->pos();
         QVector<QRect>::iterator it = m_vrect.begin();
         while(it != m_vrect.end()){
             if(it->contains(event->pos())){
                 qDebug()<<"mousePressEvent_left";
                 isSelected = true;
-                m_rectBuf = *it;
+                m_rectInd = it - m_vrect.begin();
                 update();
+                break;
             }
             it++;
         }
@@ -42,9 +42,9 @@ void RectPainter::mouseReleaseEvent(QMouseEvent *event)
         m_vrect[m_vrect.size()-1].setBottomRight(event->pos());
         update();
     }
-    else if ((event->button() == Qt::LeftButton)&& isSelected){
-        // ДОБАВИТЬ логику для сохранения позиции передвинутого прямоугольника
+    else if ((event->button() == Qt::LeftButton) && isSelected){
         qDebug()<<"mouseReleaseEvent_left";
+        isSelected = false;
         update();
     }
 }
@@ -58,6 +58,9 @@ void RectPainter::mouseMoveEvent(QMouseEvent *event)
     }
     else if ((event->buttons() & Qt::LeftButton) && isSelected){
         // ДОБАВИТЬ логику для изменения координат выбранного пр-ка
+        QPoint delta = event->pos() - m_prevpos;
+        m_vrect[m_rectInd].translate(delta);
+        m_prevpos = event->pos();
         qDebug()<<"mouseMoveEvent_left";
         update();
     }
@@ -71,13 +74,15 @@ void RectPainter::paintEvent(QPaintEvent *event)
         painter.begin(this);
         QVector<QRect>::iterator it = m_vrect.begin();
         while(it != m_vrect.end()){
-            if (*it == m_rectBuf){
+            if ((it - m_vrect.begin()) == m_rectInd){
                 painter.setPen(QPen(Qt::red, 2, Qt::DashLine));
                 painter.drawRect(*it);
-                break;
             }
-            painter.setPen(QPen(Qt::red, 2, Qt::SolidLine));
-            painter.drawRect(*it);
+            else{
+                painter.setPen(QPen(Qt::red, 2, Qt::SolidLine));
+                painter.drawRect(*it);
+            }
+            it++;
         }
         painter.end();
     }
