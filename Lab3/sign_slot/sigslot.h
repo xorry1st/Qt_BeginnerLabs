@@ -42,10 +42,11 @@ public:
     QSlider*     createSlider(QWidget* parent);
     QPushButton* createPushButton(QWidget* parent);
     QComboBox*   createComboBox(QWidget* parent);
+    void         panelAddWidgets();
     ~SigSlot();
 public slots:
     void textToInt(const QString& text);
-    //void changeLayout(int layout);
+    void changeLayout(int layout);
 };
 
 #endif // SIGSLOT_H

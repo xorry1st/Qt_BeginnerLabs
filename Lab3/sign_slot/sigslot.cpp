@@ -2,7 +2,7 @@
 #include <QDebug>
 
 SigSlot::SigSlot(QWidget *parent)
-    : QWidget(parent), m_enumLayout(Horizontal)
+    : QWidget(parent), m_enumLayout(Grid)
 {
     m_frame    = createFrame(this);
     m_linedit  = createLineEdit(m_frame);
@@ -16,17 +16,11 @@ SigSlot::SigSlot(QWidget *parent)
 
     QHBoxLayout* layout_main    = new QHBoxLayout(this);
 
-
     m_panellayout = createLayout(m_enumLayout);
     //QHBoxLayout* layout_panel = createHBoxLayout(m_frame);
     QVBoxLayout* layout_buttons = new QVBoxLayout();
 
-
-
-    m_panellayout->addWidget(m_spinbox, 0, Qt::AlignHCenter);
-    m_panellayout->addWidget(m_slider, 0, Qt::AlignHCenter);
-    m_panellayout->addWidget(m_linedit, 0, Qt::AlignHCenter);
-    m_panellayout->addWidget(m_label, 0, Qt::AlignHCenter);
+    panelAddWidgets();
 
     layout_buttons->addWidget(m_comboBox);
     layout_buttons->addWidget(pushbtn);
@@ -48,7 +42,7 @@ SigSlot::SigSlot(QWidget *parent)
     QObject::connect(m_spinbox, SIGNAL(valueChanged(int)),m_label,SLOT(setNum(int)));
     QObject::connect(m_spinbox, SIGNAL(textChanged(QString)),m_linedit,SLOT(setText(QString)));
 
-    //QObject::connect()
+    QObject::connect(m_comboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(changeLayout(int)));
 
     this->dumpObjectTree();
     //m_frame->dumpObjectTree();
@@ -109,7 +103,9 @@ QVBoxLayout* SigSlot::createVBoxLayout(QWidget* parent){
 }
 
 QGridLayout* SigSlot::createGridLayout(QWidget* parent){
+    QGridLayout* grid = new QGridLayout(parent);
 
+    return grid;
 }
 
 QComboBox* SigSlot::createComboBox(QWidget* parent){
@@ -118,7 +114,7 @@ QComboBox* SigSlot::createComboBox(QWidget* parent){
     cmbbx->addItem("HBoxLayout");
     cmbbx->addItem("VBoxLayout");
     cmbbx->addItem("GridLayout");
-    cmbbx->setCurrentIndex(static_cast<int>(m_panellayout));
+    cmbbx->setCurrentIndex(static_cast<int>(m_enumLayout));
     return cmbbx;
 }
 
@@ -137,4 +133,28 @@ QLayout* SigSlot::createLayout(layoutType ltype){
         case 2: return createGridLayout(m_frame);
         default: return createHBoxLayout(m_frame);
     }
+}
+
+void SigSlot::panelAddWidgets(){
+    if ((m_enumLayout == Vertical) || (m_enumLayout == Horizontal)){
+        QBoxLayout* box = qobject_cast<QBoxLayout*>(m_panellayout);
+        box->addWidget(m_spinbox, 0, Qt::AlignHCenter);
+        box->addWidget(m_slider, 0, Qt::AlignHCenter);
+        box->addWidget(m_linedit, 0, Qt::AlignHCenter);
+        box->addWidget(m_label, 0, Qt::AlignHCenter);
+    }
+    else{
+        QGridLayout* grid = qobject_cast<QGridLayout*>(m_panellayout);
+        grid->addWidget(m_spinbox, 0, 0, Qt::AlignHCenter);
+        grid->addWidget(m_slider, 0, 1, Qt::AlignHCenter);
+        grid->addWidget(m_linedit, 1, 0, Qt::AlignHCenter);
+        grid->addWidget(m_label, 1, 1, Qt::AlignHCenter);
+    }
+}
+
+void SigSlot::changeLayout(int layout){
+    switch (layout):
+    case 0: // Horizontal
+
+        break;
 }
