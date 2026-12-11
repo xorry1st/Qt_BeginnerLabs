@@ -9,6 +9,10 @@
 #include <QSpinBox>
 #include <QSlider>
 #include <QLayout>
+#include <QBoxLayout>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 #include <QComboBox>
 
 class SigSlot : public QWidget
@@ -22,9 +26,15 @@ class SigSlot : public QWidget
     QComboBox*  m_comboBox;
     QPushButton* m_enDisBtn;
     QPushButton* m_changeStyleBtn;
+    enum layoutType {Horizontal, Vertical, Grid};
+    layoutType m_enumLayout;
+    QLayout* m_panellayout;
 public:
     SigSlot(QWidget *parent = 0);
+    QLayout*     createLayout(layoutType ltype);
     QHBoxLayout* createHBoxLayout(QWidget* parent);
+    QVBoxLayout* createVBoxLayout(QWidget* parent);
+    QGridLayout* createGridLayout(QWidget* parent);
     QFrame*      createFrame(QWidget* parent);
     QLabel*      createLabel(QWidget* parent);
     QLineEdit*   createLineEdit(QWidget* parent);
@@ -35,7 +45,7 @@ public:
     ~SigSlot();
 public slots:
     void textToInt(const QString& text);
-
+    //void changeLayout(int layout);
 };
 
 #endif // SIGSLOT_H
