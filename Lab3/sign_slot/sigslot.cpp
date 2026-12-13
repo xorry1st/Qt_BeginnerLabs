@@ -9,10 +9,13 @@ SigSlot::SigSlot(QWidget *parent)
     m_label    = createLabel(m_frame);
     m_spinbox  = createSpinBox(m_frame);
     m_slider   = createSlider(m_frame);
-    QPushButton* pushbtn = new QPushButton("Exit", this);
+    m_comboBox = createComboBox(this);
     m_enDisBtn = new QPushButton("Disable", this);
     m_changeStyleBtn = new QPushButton("Fusion syle", this);
-    m_comboBox = createComboBox(this);
+    QPushButton* pushbtn = new QPushButton("Exit", this);
+    pushbtn->setFixedSize(pushbtn->sizeHint());
+    m_enDisBtn->setFixedSize(m_enDisBtn->sizeHint());
+    m_changeStyleBtn->setFixedSize(m_changeStyleBtn->sizeHint());
 
     QHBoxLayout* layout_main    = new QHBoxLayout(this);
 
@@ -152,9 +155,33 @@ void SigSlot::panelAddWidgets(){
     }
 }
 
-void SigSlot::changeLayout(int layout){
-    switch (layout):
-    case 0: // Horizontal
+void SigSlot::deleteCurPaneleLayout(){
+    if (qobject_cast<QHBoxLayout*>(m_panellayout)){
 
+    }
+    else if (qobject_cast<QVBoxLayout*>(m_panellayout)){
+
+    }
+    else{
+
+    }
+}
+
+void SigSlot::changeLayout(int layout){
+    switch (layout){
+    case 0: // Horizontal
+        m_enumLayout = Horizontal;
         break;
+    case 1: // Vertical
+        m_enumLayout = Vertical;
+        break;
+    case 2: // Grid
+        m_enumLayout = Grid;
+        break;
+    }
+    delete m_panellayout;
+    m_panellayout = createLayout(m_enumLayout);
+    panelAddWidgets();
+    m_frame->setLayout(m_panellayout);
+    m_panellayout->activate();
 }
