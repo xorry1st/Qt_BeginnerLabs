@@ -43,11 +43,11 @@ public:
     QPushButton* createPushButton(QWidget* parent);
     QComboBox*   createComboBox(QWidget* parent);
     void         panelAddWidgets();
-    void         deleteCurPaneleLayout();
     ~SigSlot();
 public slots:
     void textToInt(const QString& text);
     void changeLayout(int layout);
+    void disableFrame();
 };
 
 #endif // SIGSLOT_H

@@ -40,6 +40,8 @@ SigSlot::SigSlot(QWidget *parent)
     //setLayout(layout_main);
 
     QObject::connect(pushbtn,SIGNAL(clicked(bool)),this,SLOT(close()));
+    QObject::connect(m_enDisBtn,SIGNAL(clicked(bool)),this,SLOT(disableFrame()));
+
     QObject::connect(m_linedit,SIGNAL(textChanged(QString)),this,SLOT(textToInt(QString)));
     QObject::connect(m_slider,SIGNAL(valueChanged(int)),m_spinbox,SLOT(setValue(int)));
     QObject::connect(m_spinbox, SIGNAL(valueChanged(int)),m_label,SLOT(setNum(int)));
@@ -155,33 +157,23 @@ void SigSlot::panelAddWidgets(){
     }
 }
 
-void SigSlot::deleteCurPaneleLayout(){
-    if (qobject_cast<QHBoxLayout*>(m_panellayout)){
-
-    }
-    else if (qobject_cast<QVBoxLayout*>(m_panellayout)){
-
-    }
-    else{
-
-    }
-}
-
 void SigSlot::changeLayout(int layout){
-    switch (layout){
-    case 0: // Horizontal
-        m_enumLayout = Horizontal;
-        break;
-    case 1: // Vertical
-        m_enumLayout = Vertical;
-        break;
-    case 2: // Grid
-        m_enumLayout = Grid;
-        break;
-    }
+    m_enumLayout = static_cast<layoutType>(layout);
     delete m_panellayout;
     m_panellayout = createLayout(m_enumLayout);
     panelAddWidgets();
     m_frame->setLayout(m_panellayout);
     m_panellayout->activate();
+}
+
+void SigSlot::disableFrame(){
+    static size_t flag = 1;
+    flag ^= 1;
+    m_frame->setEnabled(flag);
+    if(!flag){
+        m_enDisBtn->setText("Enable");
+    }
+    else{
+        m_enDisBtn->setText("Disable");
+    }
 }
